@@ -29,7 +29,7 @@ if __name__ == '__main__':
     random.seed(314)
 
     argparser = argparse.ArgumentParser()
-    argparser.add_argument("--output_dir", type=str, default="./simulations/results/sim_distributions/", help="Output directory for results")
+    argparser.add_argument("--output_dir", type=str, default="./simulations/results/sim_distributions/struct_baselines/", help="Output directory for results")
     argparser.add_argument('--ngraphs', type=int, default=3, help='Number of graphs that are generated per cardinality')
     argparser.add_argument('--nrange', type=int, nargs=2, default=[10,30], help='specify the range of cardinalities of the generated graphs')
     argparser.add_argument('--nsteps', type=int, default=1, help='Specify the stepsize for the cardinalities of the generated graphs')

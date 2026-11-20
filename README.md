@@ -29,6 +29,8 @@ This will use the configurations as described in the paper and create a
 After running the script, you can run the notebook `sim_distributions.ipynb`
 to reproduce the table with the full results.
 
+For comparing diversity curves in this setting against simple structural baselines, run `./simulations/struct_baselines/dist.py`, the notebook `./simulations/struct_baselines/dist.ipynb` reproduces the table.
+
 To reproduce the experiment distinguishing parameter choices, run the command
 `uv run -m simulations.sim_params`.
 Again, all the configurations will be used as described in the paper. 
