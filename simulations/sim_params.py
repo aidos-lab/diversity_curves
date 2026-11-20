@@ -183,9 +183,7 @@ if __name__ == "__main__":
             checkpoint()
         return success
 
-    # noderange = range(n_low, n_high, n_steps)
-    noderange = list(range(10,30)) + list(range(100,130))
-
+  
     if args.max_compute_card is None:
         max_at_card = np.max(noderange)
     else:
@@ -262,7 +260,6 @@ if __name__ == "__main__":
                     upsample_to=upsample_to,
                     downsample_to=downsample_to,
                     n_repeats=3,
-                    set_seed=False,
                     scores_method="random",
                     mode='structure',
                     compute_at_cardinality=compute_at_cardinality,
