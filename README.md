@@ -52,3 +52,15 @@ Then, the notebook in `./single_cell/single_cell.ipynb` can be used to reproduce
 ### Diversity curves are expressive graph representations
 
 To reproduce the results on expressivity on the BREC dataset reported in Table S.9, run  `./single_cell/brec_emb_test.py` to test the expressivity of graph embedding methods, and `./single_cell/brec_diversity_curves.ipynb` to evaluate the expressivity of diversity curves.
+
+
+## Citation
+Please cite our work!
+```bibtex
+@inproceedings{limbeck2026diversity_curve,
+  title         = {Diversity Curves for Graph Representation Learning}, 
+  author        = {Limbeck, Katharina and Häusermann, Nadja and Carrasco, Martin and Wolf, Guy and Rieck, Bastian},
+  booktitle     = {The Fortieth Annual Conference on Neural Information Processing Systems},
+  year          = {2026}
+}
+```
