@@ -54,6 +54,10 @@ The notebook in `./enzymes/two_sample_test_enzymes.ipynb` can be used to reprodu
 
 To reproduce the results on expressivity on the BREC dataset reported in Table S.9, run  `./expressivity/brec_emb_test.py` to test the expressivity of graph embedding methods, and `./expressivity/brec_diversity_curves.ipynb` to evaluate the expressivity of diversity curves.
 
+### Extended results and ablation studies
+
+To run the empirical complexity, run `.complexity/complexity.py`, you have to specify the method using the `--method` argument. With `./complexity/tim_complexity.ipynb` you can create the plot from Figure S.9, which uses the stored values in `complexity/results/full_df.csv`.
+
 
 ## Citation
 Please cite our work!
