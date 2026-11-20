@@ -37,7 +37,7 @@ if __name__ == "__main__":
     argparser.add_argument(
         "--output_dir",
         type=str,
-        default="./simulations/results/ablations/",
+        default="./results/seed_stability/",
         help="Output directory for results",
     )
     argparser.add_argument(
@@ -74,7 +74,7 @@ if __name__ == "__main__":
     argparser.add_argument(
         '--comparison_method',
         type = str,
-        default='all_but_self',
+        default='different_group',
         help='Choose to the diversity curves of which graphs we can compare when computing the control. Either `all_but_self`: chooses random graph that is differnt from itself; `different_group`: choose a random graph from different distribution.'
     )
     args = argparser.parse_args()
@@ -354,9 +354,6 @@ if __name__ == "__main__":
                     l2norm = np.linalg.norm([curve_i - curve_j], ord=None)
                     all_diffs.append(l2norm)
 
-        # add version to distance average vurve over multiset?
-
-        # add version nauty/graph canonization?
 
         #control with random curves
         for seed_i in range(n_seeds):
