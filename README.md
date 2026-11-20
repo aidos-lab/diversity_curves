@@ -56,8 +56,11 @@ To reproduce the results on expressivity on the BREC dataset reported in Table S
 
 ### Extended results and ablation studies
 
-To run the empirical complexity, run `.complexity/complexity.py`, you have to specify the method using the `--method` argument. With `./complexity/tim_complexity.ipynb` you can create the plot from Figure S.9, which uses the stored values in `complexity/results/full_df.csv`.
+To run the empirical complexity, run `.complexity/complexity.py`, you have to specify the method using the `--method` argument. With `./complexity/tim_complexity.ipynb` you can create the plot from Figure S.9, which uses the stored values in `complexity/results/full_df.csv`. 
 
+The results from Table S.11 can be reproduced by running  `sim_scalecomplexity.py`.
+
+For the ablation study on the choice of distance and edge scores, run first `ablations/ablation_coarsening/coarse_distributions.py`, the tables and figure are generated in the notebook `ablations/ablation_coarsening/coarse_distributions.ipynb`.
 
 ## Citation
 Please cite our work!

@@ -157,7 +157,7 @@ def gen_graphs_complexity(n_nodes,  n_graphs, nprop=2):
 
 if __name__ == '__main__':
     argparser = argparse.ArgumentParser()
-    argparser.add_argument('--method', type=str, help='Whether to do regression on the parameters')
+    argparser.add_argument('--method', type=str, help='Select which method to get the empirical complexity for.')
 
     args = argparser.parse_args()
     method = args.method

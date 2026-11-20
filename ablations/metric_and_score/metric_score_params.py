@@ -50,49 +50,21 @@ if __name__ == '__main__':
     
 ### now only one config per model allowed!
     models_configs = {
-    'ER': {'probs': [0.1, 0.5, 0.9], #[0.5, 0.75, 0.9] [0.25, 0.5, 0.75]
-        'nps': None}, # , [0.5, 1, 2]
-    # 'BA': {
-    #     'ms': [[3,4,5], [2,5,8]], #[3,4,5]
-    #     'initial': [None, '2star', '2star_edge'] #None,  '2star', '2star_edge'
-    #     },
-    
+    'ER': {'probs': [0.1, 0.5, 0.9], 
+        'nps': None},
+
     'SBM': {
-        'probs': [0.6, 0.01], #[0.6, 0.01], [0.9, 0.01], [0.75, 0.01], [0.5, 0.01]
-        'blocks': [[1/2], [1/3, 1/3], [1/4, 1/4, 1/4]] #[[1/2], [1/4], [1/16]], [[1/2], [1/3, 1/3], [1/4, 1/4, 1/4]]
+        'probs': [0.6, 0.01], 
+        'blocks': [[1/2], [1/3, 1/3], [1/4, 1/4, 1/4]] 
         },
-    # 'NWS': {
-    #     'probs': [[0.01, 0.25, 0.9], [0.1, 0.5, 0.9], [0.01, 0.25, 0.75]], # [0.1, 0.5, 0.9], [0.01, 0.25, 0.75]
-    #     'k': [2, 4, 8] #, 8 , 6
-    #     },
     'RG': {
         'probs': [0.25, 0.5, 0.75]
     },
     'RPG':{
-        'probs': [[0.9, 0.01], [0.9, 0.1], [0.9, 0.5]], #[[0.75, 0.1], [0.5, 0.1], [0.25, 0.1]], [[0.75, 0.05], [0.5, 0.05], [0.25, 0.05]], [[0.9, 0.1], [0.5, 0.1], [0.1, 0.1]],  [[0.9, 0.05], [0.5, 0.05], [0.25, 0.05]]
-        'props': [1/3, 1/3] #, [1/2]],
+        'probs': [[0.9, 0.01], [0.9, 0.1], [0.9, 0.5]], 
+        'props': [1/3, 1/3] 
     },
 
-    # 'RL': {
-    #     'probs': [[[0.5, 0.5], [0.5, 0], [0.5, 0.9]]],
-    #     'node_var': [2, 5],
-    # },
-    # 'PLC': {
-    #     'probs': [[0.25, 0.5, 0.75]],
-    #     'm': [2]
-    # },
-    # 'W': {
-    #     'alphas':
-    #     'beta':
-    # },
-    # 'WS': {
-    #     'probs': [[0.01, 0.25, 0.9]], # [0.01, 0.1, 0.25, 0.5, 0.75] [0.01, 0.25, 0.5]
-    #     'k': [2, 4] #, 8 , 6
-    # },
-    # 'CWS': {
-    #     'probs': [[0.01, 0.25, 0.9]], # [0.01, 0.1, 0.25, 0.5, 0.75] [0.01, 0.25, 0.5]
-    #     'k': [2, 4] #, 8 , 6
-    # },
     }
 
     models = list(models_configs.keys())
@@ -105,23 +77,20 @@ if __name__ == '__main__':
 
 
     argparser = argparse.ArgumentParser()
-    argparser.add_argument("--output_dir", type=str, default="./results/metric_score/params", help="Output directory for results")
-    argparser.add_argument('--ngraphs', type=int, default=1, help='Number of graphs that are generated per cardinality')
+    argparser.add_argument("--output_dir", type=str, default="./results/metric_score/params/", help="Output directory for results")
+    argparser.add_argument('--ngraphs', type=int, default=3, help='Number of graphs that are generated per cardinality')
     argparser.add_argument('--nrange', type=int, nargs=2, default=[10,30], help='specify the range of number of nodes of the graphs')
     argparser.add_argument('--nsteps', type=int, default=1, help='stepsize for node range generation')
     argparser.add_argument('--with_regression', type=bool, nargs=1, default=False, help='Whether to do regression on the parameters')
 
     args = argparser.parse_args()
-    output_dir = args.output_dir
+    results_dir = args.output_dir
     n_low = args.nrange[0]
     n_high = args.nrange[1]
     n_steps = args.nsteps
     n_graphs = args.ngraphs
     with_regression = args.with_regression
 
-    results_dir = f'{output_dir}/combined/{models}/nodes_{n_low}_to_{n_high}_stepsize_{n_steps}/'
-    if n_graphs > 1:
-        results_dir += f'n_graphs_{n_graphs}/'
 
     if not os.path.exists(results_dir):
         os.makedirs(results_dir)
@@ -145,11 +114,8 @@ if __name__ == '__main__':
                 **model_kwargs,
                 )
 
-        # TODO
-        # compute_at_cardinality = list(range(n_low, (n_low+n_high)//2))
         compute_at_cardinality = None
-        upsample_to = max(n_nodes) #n_high
-        # upsample_to = (n_low+n_high)//2
+        upsample_to = max(n_nodes) 
         downsample_to = None
 
         ##################################
@@ -235,21 +201,6 @@ if __name__ == '__main__':
 
                 all_clustering_results_euclidean(f'divcurves_mds_funs_diffs_{metric}_scores_{score_method}', model_results, X_transformed, y)
                 
-                # sns.set_style('white')
-                # if not os.path.exists(results_dir + f'{model}/{config}/'):
-                #     os.makedirs(results_dir + f'{model}/{config}/')
-
-                # sns.scatterplot(x=X_transformed[:,0], y=X_transformed[:,1], hue=y, palette='tab10')
-                # sns.despine()
-                # plt.savefig(results_dir + f"{model}/{config}/divcurves_mds_funs_diffs_{metric}_scores_{score_method}.pdf", dpi=300, format='pdf')
-                # plt.savefig(results_dir + f"{model}/{config}/divcurves_mds_funs_diffs_{metric}_scores_{score_method}.png", dpi=300, format='png')
-                # plt.close()
-
-                # sns.scatterplot(x=X_transformed[:,0], y=X_transformed[:,1], hue=n_nodes)
-                # sns.despine()
-                # plt.savefig(results_dir + f"{model}/{config}/divcurves_mds_funs_diffs_n_nodes_{metric}_scores_{score_method}.pdf", dpi=300, format='pdf')
-                # plt.savefig(results_dir + f"{model}/{config}/divcurves_mds_funs_diffs_n_nodes_{metric}_scores_{score_method}.png", dpi=300, format='png')
-                # plt.close()
 
                 # MDS
                 # euclidean distance
@@ -257,17 +208,6 @@ if __name__ == '__main__':
                 X_transformed = embedding.fit_transform(np.array(mag_funs_interpolated))
 
                 all_clustering_results_euclidean(f'divcurves_mds_{metric}_scores_{score_method}', model_results, X_transformed, y)
-                # sns.scatterplot(x=X_transformed[:,0], y=X_transformed[:,1], hue=y, palette='tab10')
-                # sns.despine()
-                # plt.savefig(results_dir + f"{model}/{config}/divcurves_mds_{metric}.pdf", dpi=300, format='pdf')
-                # plt.savefig(results_dir + f"{model}/{config}/divcurves_mds_{metric}.png", dpi=300, format='png')
-                # plt.close()
-
-                # sns.scatterplot(x=X_transformed[:,0], y=X_transformed[:,1], hue=n_nodes)
-                # sns.despine()
-                # plt.savefig(results_dir + f"{model}/{config}/divcurves_mds_n_nodes_{metric}.pdf", dpi=300, format='pdf')
-                # plt.savefig(results_dir + f"{model}/{config}/divcurves_mds_n_nodes_{metric}.png", dpi=300, format='png')
-                # plt.close()
 
                 # PCA
                 # euclidean
@@ -275,17 +215,6 @@ if __name__ == '__main__':
                 X_pca = pca_embedding.fit_transform(np.array(mag_funs_interpolated))
 
                 all_clustering_results_euclidean(f'divcurves_pca_funs_diffs_{metric}_scores_{score_method}', model_results, X_pca, y)
-                # sns.scatterplot(x=X_pca[:,0], y=X_pca[:,1], hue=y, palette='tab10')
-                # sns.despine()
-                # plt.savefig(results_dir + f"{model}/{config}/divcurves_pca_funs_diffs_{metric}.pdf", dpi=300, format='pdf')
-                # plt.savefig(results_dir + f"{model}/{config}/divcurves_pca_funs_diffs_{metric}.png", dpi=300, format='png')
-                # plt.close()
-
-                # sns.scatterplot(x=X_pca[:,0], y=X_pca[:,1], hue=n_nodes)
-                # sns.despine()
-                # plt.savefig(results_dir + f"{model}/{config}/divcurves_pca_funs_diffs_n_nodes{metric}.pdf", dpi=300, format='pdf')
-                # plt.savefig(results_dir + f"{model}/{config}/divcurves_pca_funs_diffs_n_nodes{metric}.png", dpi=300, format='png')
-                # plt.close()
 
 
 
