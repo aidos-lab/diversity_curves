@@ -57,7 +57,7 @@ if __name__ == "__main__":
         "--nsteps",
         type=int,
         nargs='*',
-        default=1,
+        default=[1],
         help="Specify the stepsize for the cardinalities of the generated graphs",
     )
     argparser.add_argument(
@@ -240,11 +240,10 @@ if __name__ == "__main__":
                 n_repeats=3,
                 scores_method='random',
                 mode='structure',
-                set_seed=False,
-                compute_at_cardinality=list(range(1,max_at_card, step_at_card))
+                compute_at_cardinality=list(range(1, max_at_card + 1, step_at_card))
             )
 
-            print(f'diversity curve computed at cardinalities: {list(range(1,max_at_card, step_at_card))}')
+            print(f'diversity curve computed at cardinalities: {list(range(1, max_at_card + 1, step_at_card))}')
 
             mag_funs = get_funs_df(all_spreads)
             mag_funs_interpolated = mag_funs.interpolate(method="linear", axis="columns")

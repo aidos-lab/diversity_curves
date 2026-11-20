@@ -135,7 +135,7 @@ def compute_silhouette_score_resamples(X, labels, n_resamples=100):
     return np.mean(silhouette_scores), np.std(silhouette_scores)
 
 
-def all_clustering_results_euclidean(method, df, X, y, set_seed):
+def all_clustering_results_euclidean(method, df, X, y, set_seed=True):
     ari_kmeans_mean, ari_kmeans_std = compute_rand_kmeans(X, y, set_seed=set_seed)
     ari_agglo_mean, ari_agglo_std = compute_rand_agglo(X, y, metric="euclidean", set_seed=set_seed)
 
@@ -150,7 +150,7 @@ def all_clustering_results_euclidean(method, df, X, y, set_seed):
 
     return
 
-def all_clustering_results_euclidean_append(method, df, X, y, set_seed):
+def all_clustering_results_euclidean_append(method, df, X, y, set_seed=True):
     ari_kmeans_mean, ari_kmeans_std = compute_rand_kmeans(X, y, set_seed=set_seed)
     ari_agglo_mean, ari_agglo_std = compute_rand_agglo(X, y, metric="euclidean", set_seed=set_seed)
 
