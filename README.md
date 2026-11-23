@@ -62,6 +62,8 @@ The results from Table S.11 can be reproduced by running  `sim_scalecomplexity.p
 
 For the ablation study on the choice of distance and edge scores, run first `ablations/ablation_coarsening/coarse_distributions.py`, the tables and figure are generated in the notebook `ablations/ablation_coarsening/coarse_distributions.ipynb`.
 
+To reproduce our results on stability with respect to the edge contraction sequence, first running `ablations/seed/seed_stability_dist.py` generates in the notebook `ablations/seed/seed_stability_dist.ipynb` the results when computing diversity curves over 10 different seeds and studying the difference distributions. The code for the ablation study on the number of repetitions we average the diversity curve over is in `ablations/nreps/nreps_stability_dist.py` with the notebook `ablations/nreps/nreps_stability_dist.ipynb` creating Figure S.12.
+
 ## Citation
 Please cite our work!
 ```bibtex

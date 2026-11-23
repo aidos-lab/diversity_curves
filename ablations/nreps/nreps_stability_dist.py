@@ -36,7 +36,7 @@ if __name__ == "__main__":
     argparser.add_argument(
         "--output_dir",
         type=str,
-        default="./simulations/results/ablations/",
+        default="./results/nreps",
         help="Output directory for results",
     )
     argparser.add_argument(
@@ -62,7 +62,7 @@ if __name__ == "__main__":
         '--nreps',
         type=int,
         nargs='+',
-        default=[1,3,5],
+        default=[1,3,5,7,9,11],
         help='Specify the number of repetitions in the diversity curves computation'
     )
 
@@ -286,26 +286,6 @@ if __name__ == "__main__":
                     res_dict[(f"divcurves_pca_{metric}", i_seed)][("ari_kmeans_mean", n_rep)] = ari_kmeans_mean
                     res_dict[(f"divcurves_pca_{metric}", i_seed)][("ari_kmeans_std", n_rep)] = ari_kmeans_std
                     
-                # # creating plots
-                # fig = sns.scatterplot(
-                #     x=X_pca[:, 0], y=X_pca[:, 1], hue=hue_names, palette="tab10"
-                # )
-                # fig.legend(frameon=False, loc=(1.04, 0), bbox_to_anchor=(1, 0.5))
-                # sns.despine()
-                # plt.savefig(
-                #     results_dir + f"divcurves_pca_{metric}_nreps_{n_rep}.pdf",
-                #     dpi=300,
-                #     format="pdf",
-                #     bbox_inches="tight",
-                # )
-                # plt.savefig(
-                #     results_dir + f"divcurves_pca_{metric}_nreps_{n_rep}.png",
-                #     dpi=300,
-                #     format="png",
-                #     bbox_inches="tight",
-                # )
-                # plt.close()
-
         
     # creating dataframes and saving results
     res_df = pd.DataFrame.from_dict(res_dict, orient="index")
