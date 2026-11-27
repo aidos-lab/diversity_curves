@@ -4,6 +4,20 @@ This repository provides some code examples for the computation of Diversity
 Curves. In particular, we provide the code to reproduce the experiments on
 distinguishing and clustering graphs from different distributions. 
 
+```bibtex
+@inproceedings{Limbeck26c,
+  title         = {Diversity Curves for Graph Representation Learning},
+  author        = {Katharina Limbeck and Nadja Häusermann and Martin Carrasco and Guy Wolf and Bastian Rieck},
+  year          = 2026,
+  booktitle     = {Advances in Neural Information Processing Systems},
+  volume        = {39},
+  publisher     = {Curran Associates, Inc.},
+  pubstate      = {inpress},
+  eprint        = {2605.06466},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.LG},
+}
+```
 
 ## Dependencies
 
