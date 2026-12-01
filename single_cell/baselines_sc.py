@@ -130,6 +130,29 @@ if __name__ == "__main__":
 
         fun_df.to_csv(f"{results_path}emb_spread_features.csv")
 
+    
+    elif method == "coarsening":
+
+        for metric in ["shortest_path_distance", "diffusion_distance"]:
+
+            def dist_fn(G):
+                return get_dist(G=G, X=None, X2=None, metric=metric, mode="structure")
+
+            compute_at_cardinality = np.linspace(10, N, 10, dtype=int)
+
+            all_spreads2, weights_lists2 = get_mag_graphs(
+                G_nx,
+                dist_fn,
+                ts=[1],
+                n_repeats=1,
+                compute_at_cardinality=compute_at_cardinality,
+                mode="structure",
+                coarsening="spectral"
+            )
+            fun_df2 = get_funs_df(all_spreads2)
+
+            fun_df2.to_csv(f"{results_path}emb_coarsening_{metric}.csv")
+
     elif method in ["netlsd", "graph2", "feather"]:
 
         G_nx_fixed = [

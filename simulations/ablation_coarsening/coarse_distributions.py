@@ -136,6 +136,9 @@ if __name__ == "__main__":
         "sbm_coarsening": "sbm",
     }
 
+    downsample_to = None
+    upsample_to = max(n_nodes)
+
     for metric in graph_metrics:
 
         print(f"Computing MAG with metric: {metric}")
@@ -144,7 +147,7 @@ if __name__ == "__main__":
             return get_dist(G=G, X=None, X2=None, metric=metric, mode="structure")
 
         #compute_at_cardinality = [r for r in range(2, n_high + 1)]
-        compute_at_cardinality = [r for r in range(2, n_low + 1)]
+        #compute_at_cardinality = [r for r in range(2, n_low + 1)]
 
         for label, coarsening in coarsening_methods.items():
 
@@ -157,9 +160,11 @@ if __name__ == "__main__":
                 G_nx,
                 dist_fn,
                 ts=[1],
-                n_repeats=1,
+                n_repeats=3,
                 mode="structure",
-                compute_at_cardinality=compute_at_cardinality,
+                #compute_at_cardinality=compute_at_cardinality,
+                upsample_to=upsample_to,
+                downsample_to=downsample_to,
                 coarsening=coarsening,
             )
             mag_funs = get_funs_df(all_spreads)
