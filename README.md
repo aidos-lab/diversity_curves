@@ -1,9 +1,28 @@
 # Diversity Curves for Graph Representation Learning
 
+[![NeurIPS 2026](https://img.shields.io/badge/NeurIPS-2026-4b44ce.svg)](https://arxiv.org/abs/2605.06466)
+[![arXiv](https://img.shields.io/badge/arXiv-2605.06466-b31b1b.svg)](https://arxiv.org/abs/2605.06466)
+[![Blog](https://img.shields.io/badge/Blog-aidos.group-orange.svg)](https://aidos.group/blog/divcurves/)
+[![Video](https://img.shields.io/badge/YouTube-Video-red?logo=youtube)](https://www.youtube.com/watch?v=RVBCrWuP0a4)
+
 This repository provides some code examples for the computation of Diversity
 Curves. In particular, we provide the code to reproduce the experiments on
 distinguishing and clustering graphs from different distributions. 
 
+```bibtex
+@inproceedings{Limbeck26c,
+  title         = {Diversity Curves for Graph Representation Learning},
+  author        = {Katharina Limbeck and Nadja Häusermann and Martin Carrasco and Guy Wolf and Bastian Rieck},
+  year          = 2026,
+  booktitle     = {Advances in Neural Information Processing Systems},
+  volume        = {39},
+  publisher     = {Curran Associates, Inc.},
+  pubstate      = {inpress},
+  eprint        = {2605.06466},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.LG},
+}
+```
 
 ## Dependencies
 
