@@ -1,0 +1,13 @@
+method,test_accuracy,test_balanced_accuracy,test_auroc
+feather,0.919 ± 0.002,0.530 ± 0.010,0.663 ± 0.023
+graph2,0.927 ± 0.001,0.558 ± 0.006,0.699 ± 0.013
+mag_funs_diffusion_distance,0.919 ± 0.002,0.517 ± 0.006,0.610 ± 0.012
+mag_funs_shortest_path_distance,0.919 ± 0.001,0.516 ± 0.003,0.619 ± 0.021
+netlsd,0.922 ± 0.001,0.554 ± 0.007,0.684 ± 0.017
+spectral_zoo_moments,0.920 ± 0.000,0.501 ± 0.001,0.510 ± 0.012
+toper_degree_sub,0.919 ± 0.003,0.515 ± 0.008,0.612 ± 0.008
+toper_degree_super,0.920 ± 0.001,0.511 ± 0.004,0.599 ± 0.013
+toper_forricci_sub,0.920 ± 0.002,0.519 ± 0.005,0.617 ± 0.014
+toper_forricci_super,0.919 ± 0.002,0.512 ± 0.005,0.608 ± 0.011
+toper_popularity_sub,0.918 ± 0.001,0.520 ± 0.009,0.628 ± 0.014
+toper_popularity_super,0.919 ± 0.001,0.514 ± 0.005,0.585 ± 0.013
