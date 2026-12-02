@@ -233,7 +233,7 @@ if __name__ == "__main__":
                     for i, p in enumerate(model_kwargs["RPG_probs"])
                 }
 
-        compute_at_cardinality = list(range(1,max_at_card, step_at_card))
+        compute_at_cardinality = list(range(1,max_at_card+1, step_at_card))
         upsample_to = max(n_nodes)
         downsample_to = None
 
