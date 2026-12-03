@@ -61,7 +61,7 @@ scores.
 ### Diversity curves distinguish trajectory or cluster structures in single-cell graphs
 
 To run the single-cell experiment, the processed single-cell datasets and geometry scores by Lim and Qui should be downloaded as described in 
-[https://github.com/pqiu/Quantifying_clusterness_trajectoriness/tree/main/data](https://github.com/pqiu/Quantifying_clusterness_trajectoriness/tree/main/data) and saved in `./data/sc/`.
+[https://github.com/pqiu/Quantifying_clusterness_trajectoriness/tree/main/data](https://github.com/pqiu/Quantifying_clusterness_trajectoriness/tree/main/data) and saved in `./data/sc/`. Specifically, you need the files `data/data_type.csv` and `data/real_data_dict.pkl` as well as `Supplementary Table 2` from the paper [A comparison of single-cell trajectory inference methods](https://www.nature.com/articles/s41587-019-0071-9#Sec34).
 
 Then, the notebook in `./single_cell/single_cell.ipynb` can be used to reproduce the main results used in the paper from the precomputed graph embeddings saved in `./single_cell/results`. To recompute the graph embeddings, one can run `single_cell/run_baselines.sh`.
 
@@ -82,3 +82,5 @@ The results from Table S.11 can be reproduced by running  `sim_scalecomplexity.p
 For the ablation study on the choice of distance and edge scores, run first `ablations/ablation_coarsening/coarse_distributions.py`, the tables and figure are generated in the notebook `ablations/ablation_coarsening/coarse_distributions.ipynb`.
 
 To reproduce our results on stability with respect to the edge contraction sequence, first running `ablations/seed/seed_stability_dist.py` generates in the notebook `ablations/seed/seed_stability_dist.ipynb` the results when computing diversity curves over 10 different seeds and studying the difference distributions. The code for the ablation study on the number of repetitions we average the diversity curve over is in `ablations/nreps/nreps_stability_dist.py` with the notebook `ablations/nreps/nreps_stability_dist.ipynb` creating Figure S.12.
+
+TODO: add ablation evaluation scales and up/downsampling8 only
