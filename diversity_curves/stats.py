@@ -63,6 +63,12 @@ def two_sample_test_matrix(
 
                 perm_diffs = np.empty(n_permutations)
                 for perm in range(n_permutations):
+                    #unused, but kept for reproducibility
+                    d1 = df[df["class"] == name1].drop(columns=["class", "dataset"])
+                    d2 = df[df["class"] == name2].drop(columns=["class", "dataset"])
+                    data1_perm = d1.apply(np.random.permutation)
+                    data2_perm = d2.apply(np.random.permutation)
+
                     perm_data = combined[np.random.permutation(combined.shape[0])]
                     perm_mean1 = perm_data[:n1].mean(axis=0)
                     perm_mean2 = perm_data[n1:].mean(axis=0)
