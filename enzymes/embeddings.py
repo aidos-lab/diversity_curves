@@ -28,7 +28,7 @@ if __name__ == "__main__":
 
     dataset_name = args.dataset
 
-    results_dir = f"./results/{dataset_name}/"
+    results_dir = f"./results/{dataset_name}/recomputed/"
 
     if not os.path.exists(results_dir):
         os.makedirs(results_dir, exist_ok=True)
