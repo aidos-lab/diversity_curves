@@ -35,7 +35,7 @@ if __name__ == "__main__":
 
     features = "scaled"
 
-    results_path = "./results/"
+    results_path = "./results/recomputed/"
 
     N = 200
     n_neighbors = 10
@@ -85,8 +85,13 @@ if __name__ == "__main__":
 
     if method == "spread":
 
-        for metric in ["shortest_path_distance", "diffusion_distance"]:
+        metric_dict = {
+            "shortest_paths": "shortest_path_distance",
+            "diffusion_distance": "diffusion_distance"
+        }
+        for metric_name in metric_dict:
 
+            metric = metric_dict[metric_name]
             def dist_fn(G):
                 return get_dist(G=G, X=None, X2=None, metric=metric, mode="structure")
 
@@ -103,12 +108,12 @@ if __name__ == "__main__":
             )
             fun_df2 = get_funs_df(all_spreads2)
 
-            fun_df2.to_csv(f"{results_path}emb_spread_{metric}.csv")
+            fun_df2.to_csv(f"{results_path}emb_spread_{metric_name}.csv")
 
-        def dist_fn(G):
+        def dist_fn(G, X=None):
             return get_dist(
                 G=G,
-                X=None,
+                X=X,
                 X2=None,
                 metric="euclidean",
                 mode="attributes",
