@@ -220,7 +220,7 @@ KERNEL_CONFIGS = {
     "kernel_shortest_path": [{"name": "shortest_path"}],
     "kernel_wl_oa": [{"name": "weisfeiler_lehman_optimal_assignment"}],
 }
-TOPER_FILTRATIONS = ["degree"]
+TOPER_FILTRATIONS = ["oricci", "closeness", "degree", "popularity", "fricci"] # ["degree"] 
 
 
 def kernel_compute(graphs_grakel, kernel_name):

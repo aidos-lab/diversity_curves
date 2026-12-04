@@ -10,7 +10,6 @@ import argparse
 import signal
 import os
 
-# import mag_graph
 from magnipy.magnitude.distances import get_dist
 from diversity_curves.process import get_mag_graphs, get_weight_diffs, get_funs_diff, get_mag_areas, get_mag_funs_graphs, get_funs_df
 from diversity_curves.baselines.spectral_zoo import est_moment
