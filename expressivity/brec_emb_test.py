@@ -4,7 +4,13 @@ import numpy as np
 import pandas as pd
 import numpy as np
 from karateclub import NetLSD, Graph2Vec, FeatherGraph
+import torch
+import torch_geometric
 
+# adding safe globals for loading with `only_weights=True`
+torch.serialization.add_safe_globals([torch_geometric.data.data.DataEdgeAttr])
+torch.serialization.add_safe_globals([torch_geometric.data.data.DataTensorAttr])
+torch.serialization.add_safe_globals([torch_geometric.data.storage.GlobalStorage])
 
 gm_train = BRECDataset("../../notebooks/Data")
 extracted_pairs = []
@@ -97,7 +103,7 @@ for metric in ["netlsd", "feather"]:
     ordered_v2.loc["prop",:] = (ordered_v2.loc["sig",:] / ordered_v2.loc["all",:]).values
     print(metric)
     print(ordered_v2)
-    ordered_v2.to_csv(f"./brec_{metric}.csv")
+    ordered_v2.to_csv(f"./expressivity/rerun/brec_{metric}.csv")
 
 
 
@@ -148,5 +154,5 @@ for metric in ["netlsd", "feather"]:
     ordered_v2.loc["prop",:] = (ordered_v2.loc["sig",:] / ordered_v2.loc["all",:]).values
     print(metric)
     print(ordered_v2)
-    ordered_v2.to_csv(f"./brec_{metric}_reliability.csv")
+    ordered_v2.to_csv(f"./expressivity/rerun/brec_{metric}_reliability.csv")
 
