@@ -29,7 +29,7 @@ if __name__ == "__main__":
     argparser.add_argument(
         "--output_dir",
         type=str,
-        default="./simulations/results/sim_params/",
+        default="./results/up_down/",
         help="Output directory for results",
     )
     argparser.add_argument(

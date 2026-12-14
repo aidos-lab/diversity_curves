@@ -30,7 +30,7 @@ if __name__ == "__main__":
     argparser.add_argument(
         "--output_dir",
         type=str,
-        default="./simulations/results/ablation_eval_scales/",
+        default="./results/ablation_eval_scales/",
         help="Output directory for results",
     )
     argparser.add_argument(
